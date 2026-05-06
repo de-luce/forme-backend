@@ -1,6 +1,5 @@
 package com.deluce.backend.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,11 +10,6 @@ import org.springframework.web.filter.CorsFilter;
 @Configuration
 @EnableConfigurationProperties(ForMeProperties.class)
 public class WebConfig {
-
-    @Bean
-    public ObjectMapper objectMapper() {
-        return new ObjectMapper();
-    }
 
     @Bean
     public CorsFilter corsFilter(ForMeProperties props) {
@@ -33,7 +27,9 @@ public class WebConfig {
         }
         config.addAllowedHeader("*");
         config.addAllowedMethod("GET");
+        config.addAllowedMethod("POST");
         config.addAllowedMethod("PUT");
+        config.addAllowedMethod("DELETE");
         config.addAllowedMethod("OPTIONS");
         config.setAllowCredentials(false);
 
