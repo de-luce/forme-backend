@@ -1,7 +1,7 @@
 package com.deluce.backend.web;
 
 import com.deluce.backend.config.ForMeProperties;
-import java.util.Map;
+import com.deluce.backend.entity.HealthResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,7 +17,7 @@ public class HealthController {
     }
 
     @GetMapping("/health")
-    public Map<String, Object> health() {
-        return Map.of("ok", true, "dataDir", props.getDataDir());
+    public HealthResponse health() {
+        return new HealthResponse(true, props.getDataDir());
     }
 }

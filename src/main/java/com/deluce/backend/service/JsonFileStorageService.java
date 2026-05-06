@@ -1,4 +1,4 @@
-package com.deluce.backend.storage;
+package com.deluce.backend.service;
 
 import com.deluce.backend.config.ForMeProperties;
 import com.fasterxml.jackson.databind.JsonNode;
