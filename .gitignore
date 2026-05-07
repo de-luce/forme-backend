@@ -1,0 +1,26 @@
+# —— Backend (Spring Boot / Maven) ——
+HELP.md
+target/
+logs/
+.mvn/wrapper/maven-wrapper.jar
+
+# —— IDEs & editors ——
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+.idea/
+*.iws
+*.iml
+*.ipr
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+.vscode/
