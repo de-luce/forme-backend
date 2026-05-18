@@ -5,7 +5,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-@MapperScan("com.deluce.backend.mapper")
+@MapperScan({"com.deluce.backend.work.mapper", "com.deluce.backend.watch.mapper"})
 public class BackendApplication {
 
     public static void main(String[] args) {

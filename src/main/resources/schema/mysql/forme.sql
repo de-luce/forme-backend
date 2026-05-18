@@ -11,14 +11,16 @@ USE forme;
 CREATE TABLE IF NOT EXISTS watch_entry (
   id VARCHAR(64) NOT NULL COMMENT '前端生成的 UUID',
   title VARCHAR(500) NOT NULL,
-  status VARCHAR(32) NOT NULL COMMENT 'planned / watching / done / hold',
+  status VARCHAR(32) NOT NULL COMMENT 'watching / done',
   current_ep INT NOT NULL DEFAULT 0,
-  total_ep INT NULL,
-  url VARCHAR(2000) NOT NULL DEFAULT '',
   updated_at BIGINT NOT NULL COMMENT '毫秒时间戳',
   PRIMARY KEY (id),
   KEY idx_watch_updated (updated_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 若库中 watch_entry 仍有 total_ep 或 url 列，可执行：
+-- ALTER TABLE watch_entry DROP COLUMN total_ep;
+-- ALTER TABLE watch_entry DROP COLUMN url;
 
 -- 工时单元格（原 forme-work.json 按年展开的 dayKey -> 工时字符串）
 CREATE TABLE IF NOT EXISTS work_hours_cell (
