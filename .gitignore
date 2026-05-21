@@ -1,5 +1,6 @@
 target/
 logs/
+application-local.properties
 /src/test
 .idea/
 /nbproject/private/
