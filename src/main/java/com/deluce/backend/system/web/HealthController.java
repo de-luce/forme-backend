@@ -35,7 +35,7 @@ public class HealthController {
             log.debug("health ok database={}", db);
             return ResponseEntity.ok(new HealthResponse(true, db, true, null));
         } catch (SQLException e) {
-            String detail = shorten(e);
+            String detail = e.getMessage();
             log.warn("health db unreachable database={} reason={}", db, detail);
             HealthResponse body = new HealthResponse(false, db, false, detail);
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(body);
@@ -47,15 +47,6 @@ public class HealthController {
                 var st = conn.createStatement()) {
             st.execute("SELECT 1");
         }
-    }
-
-    private static String shorten(SQLException e) {
-        String msg = e.getMessage();
-        if (msg == null || msg.isBlank()) {
-            return e.getClass().getSimpleName();
-        }
-        int nl = msg.indexOf('\n');
-        return nl > 0 ? msg.substring(0, nl).trim() : msg.trim();
     }
 
     /** 从 JDBC URL 中取出库名（如 <code>jdbc:mysql://host:3306/forme?...</code> → forme） */

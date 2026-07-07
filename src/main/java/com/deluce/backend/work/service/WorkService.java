@@ -1,8 +1,8 @@
 package com.deluce.backend.work.service;
 
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.deluce.backend.work.entity.WorkHoursCell;
 import com.deluce.backend.work.mapper.WorkHoursCellMapper;
+import com.mybatisflex.core.query.QueryWrapper;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,6 +10,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import static com.deluce.backend.work.entity.table.WorkHoursCellTableDef.WORK_HOURS_CELL;
 
 /** 工时数据：对应 <code>/api/work</code> */
 @Service
@@ -24,9 +26,9 @@ public class WorkService {
     }
 
     public Map<String, Object> getYear(int year) {
-        List<WorkHoursCell> rows =
-                workHoursCellMapper.selectList(
-                        Wrappers.<WorkHoursCell>lambdaQuery().eq(WorkHoursCell::getCalendarYear, year));
+        List<WorkHoursCell> rows = workHoursCellMapper.selectListByQuery(QueryWrapper.create()
+                .from(WORK_HOURS_CELL)
+                .where(WORK_HOURS_CELL.CALENDAR_YEAR.eq(year)));
         Map<String, Object> out = new HashMap<>();
         for (WorkHoursCell c : rows) {
             String key = year + "-" + c.getMonthNum() + "-" + c.getDayNum();
@@ -68,12 +70,11 @@ public class WorkService {
      */
     @Transactional
     public void upsertDay(int year, int month, int day, String hoursValue) {
-        WorkHoursCell existing =
-                workHoursCellMapper.selectOne(
-                        Wrappers.<WorkHoursCell>lambdaQuery()
-                                .eq(WorkHoursCell::getCalendarYear, year)
-                                .eq(WorkHoursCell::getMonthNum, month)
-                                .eq(WorkHoursCell::getDayNum, day));
+        WorkHoursCell existing = workHoursCellMapper.selectOneByQuery(QueryWrapper.create()
+                .from(WORK_HOURS_CELL)
+                .where(WORK_HOURS_CELL.CALENDAR_YEAR.eq(year))
+                .and(WORK_HOURS_CELL.MONTH_NUM.eq(month))
+                .and(WORK_HOURS_CELL.DAY_NUM.eq(day)));
 
         if (hoursValue == null || hoursValue.isEmpty()) {
             if (existing != null) {
@@ -84,7 +85,7 @@ public class WorkService {
         }
         if (existing != null) {
             existing.setHoursValue(hoursValue);
-            workHoursCellMapper.updateById(existing);
+            workHoursCellMapper.update(existing);
         } else {
             WorkHoursCell c = new WorkHoursCell();
             c.setCalendarYear(year);
@@ -98,12 +99,11 @@ public class WorkService {
 
     @Transactional
     public boolean deleteDay(int year, int month, int day) {
-        int rows =
-                workHoursCellMapper.delete(
-                        Wrappers.<WorkHoursCell>lambdaQuery()
-                                .eq(WorkHoursCell::getCalendarYear, year)
-                                .eq(WorkHoursCell::getMonthNum, month)
-                                .eq(WorkHoursCell::getDayNum, day));
+        int rows = workHoursCellMapper.deleteByQuery(QueryWrapper.create()
+                .from(WORK_HOURS_CELL)
+                .where(WORK_HOURS_CELL.CALENDAR_YEAR.eq(year))
+                .and(WORK_HOURS_CELL.MONTH_NUM.eq(month))
+                .and(WORK_HOURS_CELL.DAY_NUM.eq(day)));
         log.debug("work mapper deleteDay y={} {}-{} rows={}", year, month, day, rows);
         return rows > 0;
     }

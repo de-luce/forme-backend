@@ -1,14 +1,16 @@
 package com.deluce.backend.watch.service;
 
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.deluce.backend.watch.entity.WatchEntry;
 import com.deluce.backend.watch.mapper.WatchEntryMapper;
+import com.mybatisflex.core.query.QueryWrapper;
 import java.util.List;
 import java.util.UUID;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import static com.deluce.backend.watch.entity.table.WatchEntryTableDef.WATCH_ENTRY;
 
 /** 追番列表：对应 <code>/api/watch</code> */
 @Service
@@ -23,11 +25,13 @@ public class WatchService {
     }
 
     public List<WatchEntry> list() {
-        return watchEntryMapper.selectList(Wrappers.<WatchEntry>lambdaQuery().orderByDesc(WatchEntry::getUpdatedAt));
+        return watchEntryMapper.selectListByQuery(QueryWrapper.create()
+                .from(WATCH_ENTRY)
+                .orderBy(WATCH_ENTRY.UPDATED_AT.desc()));
     }
 
     public WatchEntry getById(String id) {
-        return id == null ? null : watchEntryMapper.selectById(id);
+        return id == null ? null : watchEntryMapper.selectOneById(id);
     }
 
     @Transactional
@@ -42,14 +46,14 @@ public class WatchService {
 
     @Transactional
     public WatchEntry update(String id, WatchEntry incoming) {
-        if (watchEntryMapper.selectById(id) == null) {
+        if (watchEntryMapper.selectOneById(id) == null) {
             log.warn("watch update miss id={}", id);
             return null;
         }
         incoming.setId(id);
-        watchEntryMapper.updateById(incoming);
+        watchEntryMapper.update(incoming);
         log.debug("watch mapper update id={}", id);
-        return watchEntryMapper.selectById(id);
+        return watchEntryMapper.selectOneById(id);
     }
 
     @Transactional

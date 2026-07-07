@@ -1,13 +1,16 @@
 package com.deluce.backend.watch.mapper;
 
-import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.deluce.backend.watch.entity.WatchEntry;
-import org.apache.ibatis.annotations.Delete;
+import com.mybatisflex.core.BaseMapper;
+import com.mybatisflex.core.query.QueryWrapper;
 import org.apache.ibatis.annotations.Mapper;
+
+import static com.deluce.backend.watch.entity.table.WatchEntryTableDef.WATCH_ENTRY;
 
 @Mapper
 public interface WatchEntryMapper extends BaseMapper<WatchEntry> {
 
-    @Delete("DELETE FROM watch_entry")
-    void deleteAll();
+    default void deleteAll() {
+        deleteByQuery(QueryWrapper.create().from(WATCH_ENTRY));
+    }
 }
