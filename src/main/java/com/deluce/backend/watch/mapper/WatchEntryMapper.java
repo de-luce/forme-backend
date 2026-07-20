@@ -11,6 +11,7 @@ import static com.deluce.backend.watch.entity.table.WatchEntryTableDef.WATCH_ENT
 public interface WatchEntryMapper extends BaseMapper<WatchEntry> {
 
     default void deleteAll() {
-        deleteByQuery(QueryWrapper.create().from(WATCH_ENTRY));
+        // MyBatis-Flex 禁止无 where 的全表 delete/update，需显式条件
+        deleteByQuery(QueryWrapper.create().where(WATCH_ENTRY.ID.isNotNull()));
     }
 }

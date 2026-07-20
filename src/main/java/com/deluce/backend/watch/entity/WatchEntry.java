@@ -16,6 +16,8 @@ public class WatchEntry {
     private String status;
     @Column("current_ep")
     private Integer currentEp;
+    @Column("sort_order")
+    private Integer sortOrder;
     @Column("updated_at")
     private Long updatedAt;
 }

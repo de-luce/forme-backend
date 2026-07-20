@@ -27,7 +27,7 @@ public class WatchService {
     public List<WatchEntry> list() {
         return watchEntryMapper.selectListByQuery(QueryWrapper.create()
                 .from(WATCH_ENTRY)
-                .orderBy(WATCH_ENTRY.UPDATED_AT.desc()));
+                .orderBy(WATCH_ENTRY.SORT_ORDER.asc(), WATCH_ENTRY.UPDATED_AT.desc()));
     }
 
     public WatchEntry getById(String id) {
@@ -38,6 +38,9 @@ public class WatchService {
     public WatchEntry create(WatchEntry entry) {
         if (entry.getId() == null || entry.getId().isBlank()) {
             entry.setId(UUID.randomUUID().toString());
+        }
+        if (entry.getSortOrder() == null) {
+            entry.setSortOrder(0);
         }
         watchEntryMapper.insert(entry);
         log.debug("watch mapper insert id={}", entry.getId());
